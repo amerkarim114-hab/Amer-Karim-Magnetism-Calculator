@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim Magnetism and Induction Calculator</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim Magnetism and Induction Calculator</h1>
+  <p>القوة على سلك وشحنة، مجال السلك والملف، والحث الكهرومغناطيسي والمحول</p>
+</header>
+<main>
+<section>
+  <h2>1) القوة المغناطيسية على سلك يحمل تيارًا</h2>
+  <div class="grid">
+    <div><label for="b1">كثافة الفيض B (tesla)</label><input id="b1" value="0.5"></div>
+    <div><label for="i1">التيار I (A)</label><input id="i1" value="2"></div>
+    <div><label for="l1">طول السلك L (m)</label><input id="l1" value="0.4"></div>
+    <div><label for="t1">الزاوية بين السلك والمجال (درجة)</label><input id="t1" value="90"></div>
+  </div>
+  <p class="hint">F = B I L sin θ. أكبر قوة عند 90° وصفر عند 0° (السلك موازٍ للمجال).</p>
+  <p style="margin-top:12px"><button onclick="runWire()">احسب القوة</button></p>
+  <div id="wout"></div>
+</section>
+
+<section>
+  <h2>2) القوة على شحنة متحركة</h2>
+  <div class="grid">
+    <div><label for="q2">الشحنة q (µC)</label><input id="q2" value="1.6"></div>
+    <div><label for="v2">السرعة v (m/s)</label><input id="v2" value="2e6"></div>
+    <div><label for="b2">كثافة الفيض B (tesla)</label><input id="b2" value="0.8"></div>
+    <div><label for="t2">الزاوية (درجة)</label><input id="t2" value="90"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runCharge()">احسب القوة</button></p>
+  <div id="cout"></div>
+</section>
+
+<section>
+  <h2>3) مجال مغناطيسي: سلك مستقيم وملف لولبي</h2>
+  <div class="grid">
+    <div><label for="iw">تيار السلك I (A)</label><input id="iw" value="5"></div>
+    <div><label for="rw">المسافة r (m)</label><input id="rw" value="0.1"></div>
+    <div><label for="ns">عدد اللفات N</label><input id="ns" value="500"></div>
+    <div><label for="ls">طول الملف (m)</label><input id="ls" value="0.25"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runField()">احسب المجال</button></p>
+  <div id="fout"></div>
+</section>
+
+<section>
+  <h2>4) الحث الكهرومغناطيسي والمحول</h2>
+  <div class="grid">
+    <div><label for="nf">عدد لفات الملف N</label><input id="nf" value="100"></div>
+    <div><label for="dp">تغير الفيض ΔΦ (weber)</label><input id="dp" value="0.02"></div>
+    <div><label for="dt">الزمن Δt (s)</label><input id="dt" value="0.5"></div>
+    <div><label for="bm">B للسلك المتحرك (T)</label><input id="bm" value="0.4"></div>
+    <div><label for="lm">طول السلك L (m)</label><input id="lm" value="0.5"></div>
+    <div><label for="vm">السرعة v (m/s)</label><input id="vm" value="3"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runEmf()">احسب القوة الدافعة</button></p>
+  <div id="eout"></div>
+  <div class="grid" style="margin-top:16px">
+    <div><label for="np">لفات الابتدائي Np</label><input id="np" value="200"></div>
+    <div><label for="nsec">لفات الثانوي Ns</label><input id="nsec" value="1000"></div>
+    <div><label for="vp">جهد الابتدائي Vp (V)</label><input id="vp" value="220"></div>
+    <div><label for="ip">تيار الابتدائي Ip (A)</label><input id="ip" value="0.5"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runTrafo()">احسب المحول</button></p>
+  <div id="tout"></div>
+</section>
+<footer>أداة طالب غير رسمية، من إعداد Amer Karim</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function n(v){return Number(v).toPrecision(4)}
+function runWire(){
+  var box=$('wout');
+  try{
+    var o=MagCore.wireForce(Number($('b1').value),Number($('i1').value),Number($('l1').value),Number($('t1').value));
+    box.innerHTML='<table>'
+      +'<tr><th>القوة F</th><td class="num">'+n(o.F)+' N</td></tr>'
+      +'<tr><th>أقصى قوة ممكنة (عند 90°)</th><td class="num">'+n(o.max)+' N</td></tr>'
+      +'<tr><th>الزاوية المستخدمة</th><td class="num">'+n(o.theta)+'°</td></tr>'
+      +'</table><p class="hint">اتجاه القوة عمودي على كل من السلك والمجال (قاعدة اليد اليسرى).</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runCharge(){
+  var box=$('cout');
+  try{
+    var q=Number($('q2').value)*1e-6;
+    var F=MagCore.chargeForce(q,Number($('v2').value),Number($('b2').value),Number($('t2').value));
+    box.innerHTML='<table>'
+      +'<tr><th>القوة F</th><td class="num">'+n(F)+' N</td></tr>'
+      +'<tr><th>اتجاه الانحراف</th><td>'+(q>0?'نفس قاعدة الشحنة الموجبة':'عكس قاعدة الشحنة الموجبة')+'</td></tr>'
+      +'</table><p class="hint">F = q v B sin θ. القوة عمودية على السرعة، فتعمل قوة جاذبة مركزية ولا تغير مقدار السرعة.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runField(){
+  var box=$('fout');
+  try{
+    var Bw=MagCore.wireField(Number($('iw').value),Number($('rw').value));
+    var Bs=MagCore.solenoidField(Number($('ns').value),Number($('ls').value),Number($('iw').value));
+    box.innerHTML='<table>'
+      +'<tr><th>مجال السلك المستقيم</th><td class="num">'+n(Bw)+' T</td></tr>'
+      +'<tr><th>مجال الملف اللولبي</th><td class="num">'+n(Bs)+' T</td></tr>'
+      +'<tr><th>µ0</th><td class="num">4π×10⁻⁷ T·m/A</td></tr>'
+      +'</table><p class="hint">سلك: B = µ0 I / (2π r). ملف: B = µ0 (N/L) I. الملف يستخدم نفس التيار في المثال.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runEmf(){
+  var box=$('eout');
+  try{
+    var e1=MagCore.inducedEmf(Number($('nf').value),Number($('dp').value),Number($('dt').value));
+    var e2=MagCore.motionalEmf(Number($('bm').value),Number($('lm').value),Number($('vm').value));
+    box.innerHTML='<table>'
+      +'<tr><th>ق.د.ك من تغير الفيض</th><td class="num">'+n(Math.abs(e1))+' V</td></tr>'
+      +'<tr><th>اتجاه الإشارة</th><td class="num">'+n(e1)+' V</td></tr>'
+      +'<tr><th>ق.د.ك لسلك متحرك</th><td class="num">'+n(e2)+' V</td></tr>'
+      +'</table><p class="hint">ε = -N ΔΦ/Δt (قانون فاراداي، والإشارة السالبة هي قانون لنز)، و ε = B L v للسلك المتحرك.</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+function runTrafo(){
+  var box=$('tout');
+  try{
+    var o=MagCore.transformer(Number($('np').value),Number($('nsec').value),Number($('vp').value),Number($('ip').value));
+    box.innerHTML='<table>'
+      +'<tr><th>نسبة اللفات Ns/Np</th><td class="num">'+n(o.ratio)+'</td></tr>'
+      +'<tr><th>جهد الثانوي Vs</th><td class="num">'+n(o.vs)+' V</td></tr>'
+      +'<tr><th>تيار الثانوي Is</th><td class="num">'+n(o.is)+' A</td></tr>'
+      +'<tr><th>القدرة الداخلة</th><td class="num">'+n(o.powerIn)+' W</td></tr>'
+      +'<tr><th>القدرة الخارجة</th><td class="num">'+n(o.powerOut)+' W</td></tr>'
+      +'<tr><th>النوع</th><td>'+(o.stepUp?'رافع للجهد':'خافض للجهد')+'</td></tr>'
+      +'</table><p class="hint">Vs/Vp = Ns/Np و Is/Ip = Np/Ns. القدرة نفسها في المحول المثالي (100% كفاءة).</p>';
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+runWire();runCharge();runField();runEmf();runTrafo();
+</script>
+</html>
