@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-magnetism-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Magnetic force, fields, induction and transformers for Thanawiya physics, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
