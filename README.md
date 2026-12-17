@@ -1,3 +1,11 @@
+<!-- ak-author -->
+<p align="center">
+  <a href="https://eng-amer-karim.vercel.app"><img src="author.png" width="88" height="88" alt="Eng. Amer Karim"></a><br>
+  <a href="https://eng-amer-karim.vercel.app"><b>Eng. Amer Karim</b> — Senior 2027 · One Day or Day One</a>
+</p>
+
+---
+
 # Amer Karim Magnetism and Induction Calculator
 
 Magnetism and electromagnetic induction for secondary-school physics: the force on a current-carrying wire and on a moving charge, the field of a straight wire and a solenoid, Faraday's law, motional emf, and transformers.
